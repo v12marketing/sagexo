@@ -1,3 +1,190 @@
 @import "tailwindcss" theme(static);
 @source "../views/";
 @source "../../app/";
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --color-primary-50: #eef2ff;
+  --color-primary-100: #e0e7ff;
+  --color-primary-200: #c7d2fe;
+  --color-primary-300: #a5b4fc;
+  --color-primary-400: #818cf8;
+  --color-primary-500: #6366f1;
+  --color-primary-600: #4f46e5;
+  --color-primary-700: #4338ca;
+  --color-primary-800: #3730a3;
+  --color-primary-900: #312e81;
+  --color-primary-950: #1e1b4b;
+}
+
+/* Header styles */
+.header {
+  background: transparent;
+}
+
+.header.scrolled {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.header.scrolled .header-text-color {
+  color: var(--color-gray-900);
+}
+
+/* Navigation link styles */
+.nav-primary .menu-item a,
+.header nav .menu-item a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-gray-700);
+  border-radius: 0.5rem;
+  transition: all 150ms ease;
+}
+
+.header nav .menu-item a:hover {
+  color: var(--color-indigo-600);
+  background-color: var(--color-gray-50);
+}
+
+.header nav .current-menu-item > a,
+.header nav .current-menu-ancestor > a {
+  color: var(--color-indigo-600);
+}
+
+/* Mobile nav link styles */
+.mobile-nav .menu-item a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-gray-900);
+  border-radius: 0.5rem;
+  transition: all 150ms ease;
+}
+
+.mobile-nav .menu-item a:hover {
+  background-color: var(--color-gray-50);
+}
+
+/* FAQ accordion */
+.faq-item.active .faq-icon {
+  transform: rotate(45deg);
+}
+
+.faq-content {
+  overflow: hidden;
+  transition: max-height 300ms ease, opacity 200ms ease;
+}
+
+/* Smooth scroll anchor offset */
+[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* WordPress content alignment */
+.wp-block-image.alignfull {
+  margin-left: calc(-50vw + 50%);
+  margin-right: calc(-50vw + 50%);
+  max-width: 100vw;
+  width: 100vw;
+}
+
+.wp-block-image.alignwide {
+  margin-left: -2rem;
+  margin-right: -2rem;
+  max-width: calc(100% + 4rem);
+  width: calc(100% + 4rem);
+}
+
+/* Line clamp utility */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Post navigation */
+.nav-links {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+.nav-links a,
+.nav-links .current {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding: 0 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 0.5rem;
+  transition: all 150ms ease;
+}
+
+.nav-links a {
+  color: var(--color-gray-700);
+  border: 1px solid var(--color-gray-200);
+}
+
+.nav-links a:hover {
+  color: var(--color-indigo-600);
+  border-color: var(--color-indigo-200);
+  background-color: var(--color-indigo-50);
+}
+
+.nav-links .current {
+  color: white;
+  background-color: var(--color-indigo-600);
+}
+
+/* Search form */
+.search-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.search-form label {
+  flex: 1;
+}
+
+.search-form .search-field {
+  width: 100%;
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  border: 1px solid var(--color-gray-300);
+  border-radius: 0.5rem;
+  outline: none;
+  transition: all 150ms ease;
+}
+
+.search-form .search-field:focus {
+  border-color: var(--color-indigo-500);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.search-form .search-submit {
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: white;
+  background-color: var(--color-indigo-600);
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.search-form .search-submit:hover {
+  background-color: var(--color-indigo-500);
+}

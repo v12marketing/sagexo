@@ -6,6 +6,9 @@
 
 namespace App;
 
+use App\Fields\FlexibleContentFields;
+use App\Fields\ThemeOptionsFields;
+use App\Options\ThemeOptions;
 use Illuminate\Support\Facades\Vite;
 
 /**
@@ -63,55 +66,18 @@ add_filter('theme_file_path', function ($path, $file) {
  * @return void
  */
 add_action('after_setup_theme', function () {
-    /**
-     * Disable full-site editing support.
-     *
-     * @link https://wptavern.com/gutenberg-10-5-embeds-pdfs-adds-verse-block-color-options-and-introduces-new-patterns
-     */
     remove_theme_support('block-templates');
 
-    /**
-     * Register the navigation menus.
-     *
-     * @link https://developer.wordpress.org/reference/functions/register_nav_menus/
-     */
     register_nav_menus([
-        'primary_navigation' => __('Primary Navigation', 'sage'),
+        'primary_navigation' => __('Primary Navigation', 'v12ai'),
+        'footer_navigation' => __('Footer Navigation', 'v12ai'),
     ]);
 
-    /**
-     * Disable the default block patterns.
-     *
-     * @link https://developer.wordpress.org/block-editor/developers/themes/theme-support/#disabling-the-default-block-patterns
-     */
     remove_theme_support('core-block-patterns');
-
-    /**
-     * Enable plugins to manage the document title.
-     *
-     * @link https://developer.wordpress.org/reference/functions/add_theme_support/#title-tag
-     */
     add_theme_support('title-tag');
-
-    /**
-     * Enable post thumbnail support.
-     *
-     * @link https://developer.wordpress.org/themes/functionality/featured-images-post-thumbnails/
-     */
     add_theme_support('post-thumbnails');
-
-    /**
-     * Enable responsive embed support.
-     *
-     * @link https://developer.wordpress.org/block-editor/how-to-guides/themes/theme-support/#responsive-embedded-content
-     */
     add_theme_support('responsive-embeds');
 
-    /**
-     * Enable HTML5 markup support.
-     *
-     * @link https://developer.wordpress.org/reference/functions/add_theme_support/#html5
-     */
     add_theme_support('html5', [
         'caption',
         'comment-form',
@@ -122,12 +88,11 @@ add_action('after_setup_theme', function () {
         'style',
     ]);
 
-    /**
-     * Enable selective refresh for widgets in customizer.
-     *
-     * @link https://developer.wordpress.org/reference/functions/add_theme_support/#customize-selective-refresh-widgets
-     */
     add_theme_support('customize-selective-refresh-widgets');
+
+    add_image_size('card', 600, 400, true);
+    add_image_size('hero', 1920, 1080, false);
+    add_image_size('team', 400, 400, true);
 }, 20);
 
 /**
@@ -144,12 +109,23 @@ add_action('widgets_init', function () {
     ];
 
     register_sidebar([
-        'name' => __('Primary', 'sage'),
+        'name' => __('Primary', 'v12ai'),
         'id' => 'sidebar-primary',
     ] + $config);
 
     register_sidebar([
-        'name' => __('Footer', 'sage'),
+        'name' => __('Footer', 'v12ai'),
         'id' => 'sidebar-footer',
     ] + $config);
+});
+
+/**
+ * Register ACF options pages and field groups.
+ *
+ * @return void
+ */
+add_action('acf/init', function () {
+    ThemeOptions::register();
+    ThemeOptionsFields::register();
+    FlexibleContentFields::register();
 });
